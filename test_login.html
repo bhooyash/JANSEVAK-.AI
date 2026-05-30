@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Login</title>
+</head>
+<body>
+    <h1>Test Login</h1>
+    <form id="loginForm">
+        <div>
+            <label>Email:</label>
+            <input type="email" id="email" value="ameeshsharma28@gmail.com" />
+        </div>
+        <div>
+            <label>Password:</label>
+            <input type="password" id="password" value="123456" />
+        </div>
+        <button type="submit">Login</button>
+    </form>
+    <div id="result"></div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const resultDiv = document.getElementById('result');
+
+            resultDiv.innerHTML = 'Logging in...';
+
+            try {
+                const response = await fetch('http://localhost:8001/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    resultDiv.innerHTML = `<h2 style="color: green;">✓ SUCCESS!</h2>
+                        <p>Token: ${data.access_token.substring(0, 50)}...</p>
+                        <p>User: ${data.user.name}</p>`;
+                } else {
+                    resultDiv.innerHTML = `<h2 style="color: red;">✗ FAILED</h2>
+                        <p>Status: ${response.status}</p>
+                        <p>Error: ${JSON.stringify(data, null, 2)}</p>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<h2 style="color: red;">✗ ERROR</h2>
+                    <p>${error.message}</p>`;
+            }
+        });
+    </script>
+</body>
+</html>

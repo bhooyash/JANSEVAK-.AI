@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test CORS</title>
+</head>
+<body>
+    <h1>Testing Backend Connection</h1>
+    <button onclick="testHealth()">Test Health Endpoint</button>
+    <button onclick="testRegister()">Test Register</button>
+    <div id="result" style="margin-top: 20px; padding: 20px; border: 1px solid #ccc;"></div>
+
+    <script>
+        async function testHealth() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Testing health endpoint...';
+            
+            try {
+                const response = await fetch('http://localhost:8001/health');
+                const data = await response.json();
+                resultDiv.innerHTML = `<h3 style="color: green;">✓ Health Check SUCCESS</h3>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                resultDiv.innerHTML = `<h3 style="color: red;">✗ Health Check FAILED</h3>
+                    <p>${error.message}</p>`;
+            }
+        }
+
+        async function testRegister() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Testing register endpoint...';
+            
+            const randomEmail = `test${Math.floor(Math.random() * 10000)}@example.com`;
+            const randomPhone = `+1${Math.floor(Math.random() * 9000000000) + 1000000000}`;
+            
+            try {
+                const response = await fetch('http://localhost:8001/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name: 'Test User',
+                        email: randomEmail,
+                        phone: randomPhone,
+                        password: 'test123'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    resultDiv.innerHTML = `<h3 style="color: green;">✓ Register SUCCESS</h3>
+                        <p>Email: ${randomEmail}</p>
+                        <p>Token: ${data.access_token.substring(0, 50)}...</p>`;
+                } else {
+                    resultDiv.innerHTML = `<h3 style="color: orange;">⚠ Register Response (${response.status})</h3>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<h3 style="color: red;">✗ Register FAILED</h3>
+                    <p>${error.message}</p>
+                    <p>This usually means:</p>
+                    <ul>
+                        <li>Backend is not running</li>
+                        <li>CORS is blocking the request</li>
+                        <li>Network connection issue</li>
+                    </ul>`;
+            }
+        }
+    </script>
+</body>
+</html>

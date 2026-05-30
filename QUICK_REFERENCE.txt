@@ -1,0 +1,88 @@
+╔══════════════════════════════════════════════════════════════════╗
+║                    QUICK REFERENCE CARD                          ║
+║          Community Issue Reporting Platform                      ║
+╚══════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────┐
+│ 🚀 LAUNCH                                                        │
+├──────────────────────────────────────────────────────────────────┤
+│  Double-click: start.bat                                         │
+│  Opens: http://localhost:5173                                    │
+└──────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────┐
+│ 🌐 ACCESS POINTS                                                 │
+├──────────────────────────────────────────────────────────────────┤
+│  Home:           http://localhost:5173                           │
+│  Login:          http://localhost:5173/#login                    │
+│  Register:       http://localhost:5173/#register                 │
+│  Map:            http://localhost:5173/#map                      │
+│  Dashboard:      http://localhost:5173/#dashboard                │
+│  Report:         http://localhost:5173/#report                   │
+│  Admin Login:    http://localhost:5173/#admin-login              │
+│  Admin Panel:    http://localhost:5173/#admin-dashboard          │
+│  API Docs:       http://localhost:8001/docs                      │
+└──────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────┐
+│ 🔑 TEST CREDENTIALS                                              │
+├──────────────────────────────────────────────────────────────────┤
+│  User:   user@example.com / password123                          │
+│  Admin:  admin@example.com / OTP: 123456                         │
+└──────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────┐
+│ ✨ KEY FEATURES                                                  │
+├──────────────────────────────────────────────────────────────────┤
+│  📸 Photo Upload        - AI auto-detects category               │
+│  🎤 Voice Recording     - Free local speech-to-text              │
+│  ✍️  Text Description    - AI analyzes and categorizes           │
+│  🗺️  Interactive Map     - View all issues with filters          │
+│  💬 AI Chat Assistant   - Get help anytime                       │
+│  📊 Admin Dashboard     - Analytics and management               │
+│  📧 Contact Authorities - Pre-configured departments             │
+└──────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────┐
+│ 🎯 QUICK ACTIONS                                                 │
+├──────────────────────────────────────────────────────────────────┤
+│  1. Create Account    → Click "Sign Up"                          │
+│  2. Report Issue      → Click "Report Issue"                     │
+│  3. Use Voice         → Click 🎤 "Record Voice"                  │
+│  4. View Map          → Click "Map"                              │
+│  5. Chat with AI      → Click chat bubble (bottom-right)         │
+│  6. Admin Access      → Click "Admin" → Enter OTP                │
+└──────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────┐
+│ 🛠️ TROUBLESHOOTING                                               │
+├──────────────────────────────────────────────────────────────────┤
+│  Backend:   cd backend && python -m uvicorn main-minimal:app ... │
+│  Frontend:  cd frontend && npm run dev                           │
+│  Docs:      See START_HERE.md for detailed help                  │
+└──────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────┐
+│ 📚 DOCUMENTATION                                                 │
+├──────────────────────────────────────────────────────────────────┤
+│  START_HERE.md              - Quick launch guide                 │
+│  WEBSITE_IS_READY.md        - Complete feature guide             │
+│  RUN_WEBSITE.md             - Detailed instructions              │
+│  LAUNCH_SUMMARY.md          - Implementation summary             │
+│  QUICK_START_ADMIN.md       - Admin panel guide                  │
+│  ADMIN_PANEL_COMPLETE.md    - Full admin docs                    │
+└──────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────┐
+│ 💡 PRO TIPS                                                      │
+├──────────────────────────────────────────────────────────────────┤
+│  • Voice works best in Chrome/Edge/Safari                        │
+│  • Upload photos for automatic AI categorization                 │
+│  • Check map before reporting to avoid duplicates                │
+│  • Use AI chat for instant help                                  │
+│  • Admin panel has 7 pre-configured authority contacts           │
+└──────────────────────────────────────────────────────────────────┘
+
+╔══════════════════════════════════════════════════════════════════╗
+║  🎉 READY TO LAUNCH! Just run: start.bat                        ║
+╚══════════════════════════════════════════════════════════════════╝
